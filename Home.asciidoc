@@ -41,48 +41,7 @@ In order to successfully detect near misses happening on a intersection, we have
 
 = 3. Object detection.
 
-The inputs of this stage are the frames of the input feed.
 
-The outputs of this stage are the ROI over the dessired objects, detected by deep learning recognition models. This models are optimized by Intel's Openvino Toolkit.
-
-As we are attempting to detect near misses on a intersection, we first focused on Vehicle and Pedestrians Detection. We intent to be able to use diferent conbination of detection models and compare their result.
-
-At first we research 2 different aproaches:
-
-. Use dedicated model for each set of objects (Vehicles, Pedestrians, ..) in parallel.
-
-. Use a general detection model. 
-
-Uising dedicated models is supposed to be more time efficient, but the existing detection networks are not detecting consistently on several testing set selected.
-
-General detection models, like Yolo v3, are more accurate but slow. The trade of for accuracy is speed. Yolo is able to detect up to 80 different objects.
-
-To make testing over the 2 approaches, we've split the repo in two branches.
-
-= Vehicle and Pedestrian detection.
-
-As mentioned, the start-up point for this project is the https://github.com/intel-iot-devkit/inference-tutorials-generic/tree/openvino_toolkit_r4_0/car_detection_tutorial/step_4[STEP 4] of the Car detection tutorial of Intel's Openvino Inferrence.
-
-Milestones:
-
-. Add PedestriansDetection class (Similar to VehicleDetection class).
-
-. Delete VehicleAttribsDetection. Not used on this scope.
-
-. Structural changes on the example workflow. Made a second pipeline to process pedestrian in parallel, using the same input frames as the Vehicle detection class.
-
-. Change FLAGS to run Pedestrian models.
-
-Models tested to detect vehicles:
-
-* vehicle-detection-adas-0002
-
-Models tested to detect pedestrians:
-
-* person-detection-retail-0013
-
-* pedestrian-detection-adas-0002
- 
 
 = 4. Bussines logic.
 
