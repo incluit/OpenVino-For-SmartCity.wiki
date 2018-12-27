@@ -1,0 +1,8 @@
+= Demo commands
+
+....
+./intel64/Release/smart_city_tutorial -m $mVDR16 -d CPU -m_p $person232 -d_p GPU -i '../data/video1_640x320.mp4' -n_async 16
+./intel64/Release/smart_city_tutorial -m $mVDR32 -d GPU -m_p $person232 -d_p CPU -i '../data/video1_640x320.mp4' -n_async 16
+./intel64/Release/smart_city_tutorial -m $mVDR16 -d GPU -m_p $person232 -d_p CPU -i '../data/video1_640x320.mp4' -n_async 16
+....
+
