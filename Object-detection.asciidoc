@@ -62,6 +62,66 @@ Download binary file with desired weights:
 wget https://pjreddie.com/media/files/yolov3.weights
 wget https://pjreddie.com/media/files/yolov3-tiny.weights
 ....
+Now run:
+....
+python3 convert_weights.py \
+--class_names coco.names \
+--weights_file weights/yolov3.weights \
+--data_format NHWC
 
+python3 convert_weights_pb.py \
+--class_names coco.names \
+--weights_file weights/yolov3.weights \
+--data_format NHWC \
+--output_graph pbmodels/frozen_yolo_v3.pb
+
+python3 convert_weights.py \
+--class_names coco.names \
+--weights_file weights/yolov3-tiny.weights \
+--data_format NHWC \
+--tiny
+
+python3 convert_weights_pb.py \
+--class_names coco.names \
+--weights_file weights/yolov3-tiny.weights \
+--data_format NHWC \
+--tiny \
+--output_graph pbmodels/frozen_tiny_yolo_v3.pb
+....
+
+Now we have our 2 .pb files to run Model optimizer.
+
+Be awere to change <PATH-TO-Openvino-For-SmartCity> for your absolute path to that folder.
+
+Then run:
+....
+sudo python3 /opt/intel/computer_vision_sdk/deployment_tools/model_optimizer/mo_tf.py \
+--input_model pbmodels/frozen_yolo_v3.pb \
+--output_dir lrmodels/YoloV3/FP32 \
+--data_type FP32 \
+--batch 1 \
+--tensorflow_use_custom_operations_config <PATH-TO-Openvino-For-SmartCity>/utils/yolo_v3_changed.json
+
+sudo python3 /opt/intel/computer_vision_sdk/deployment_tools/model_optimizer/mo_tf.py \
+--input_model pbmodels/frozen_yolo_v3.pb \
+--output_dir lrmodels/YoloV3/FP16 \
+--data_type FP16 \
+--batch 1 \
+--tensorflow_use_custom_operations_config <PATH-TO-Openvino-For-SmartCity>/utilsyolo_v3_changed.json
+
+sudo python3 /opt/intel/computer_vision_sdk/deployment_tools/model_optimizer/mo_tf.py \
+--input_model pbmodels/frozen_tiny_yolo_v3.pb \
+--output_dir lrmodels/tiny-YoloV3/FP32 \
+--data_type FP32 \
+--batch 1 \
+--tensorflow_use_custom_operations_config <PATH-TO-Openvino-For-SmartCity>/utils/yolo_v3_tiny_changed.json
+
+sudo python3 /opt/intel/computer_vision_sdk/deployment_tools/model_optimizer/mo_tf.py \
+--input_model pbmodels/frozen_tiny_yolo_v3.pb \
+--output_dir lrmodels/tiny-YoloV3/FP16 \
+--data_type FP16 \
+--batch 1 \
+--tensorflow_use_custom_operations_config <PATH-TO-Openvino-For-SmartCity>/utils/yolo_v3_tiny_changed.json
+....
 
  
