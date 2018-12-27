@@ -30,18 +30,8 @@ In order to successfully detect near misses happening on a intersection, we have
 
 . Areas of Interest selection.
 
-. Object detection.
+. https://github.com/incluit/OpenVino-For-SmartCity/wiki/Object-detection[Object detection.]
 
 . Business logic.
 
 . Output.
-
-== 1. Input feed processing.
-
-== 2. Areas of Interest selection.
-
-== 3. Object detection.
-
-== 4. Business logic.
-
-== 5. Output.
