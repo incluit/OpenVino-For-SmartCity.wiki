@@ -2,52 +2,46 @@
 
 = Documentation links
 
-Openvino inferrence pre-loaded examples
+**Openvino inferrence pre-loaded examples:**
 
 https://github.com/intel-iot-devkit/inference-tutorials-generic/tree/openvino_toolkit_r4_0
 
-Inferrence engine samples - (Yolo v3 object detection demo)
+**Inference engine samples - (Yolo v3 object detection demo):**
 
 https://software.intel.com/en-us/articles/OpenVINO-InferEngine
 
-Model Optimizer to conver Tensorflow models (Yolo v3)
+**Model Optimizer to convert Tensorflow models (Yolo v3):**
 
 https://software.intel.com/en-us/articles/OpenVINO-Using-TensorFlow
 
-Tensorflow Yolo v3 repo
+**Tensorflow Yolo v3 repo:**
 
 https://github.com/mystic123/tensorflow-yolo-v3
 
-Yolo v3 docs
+**Yolo v3 docs:**
 
 https://pjreddie.com/darknet/yolo/
 
 = Near misses project
-In order to successfully detect near misses happening on a intersection, we have slip the project in 5 stages.
+
+In order to successfully detect near misses happening on a intersection, we have splitted the project in 5 stages.
 
 . Input feed processing.
 
-. Interest area selection.
+. Areas of Interest selection.
 
 . Object detection.
 
-. Bussines logic.
+. Business logic.
 
 . Output.
 
 = 1. Input feed processing.
 
-= 2. Interest area selection.
+= 2. Areas of Interest selection.
 
 = 3. Object detection.
 
-
-
-= 4. Bussines logic.
+= 4. Business logic.
 
 = 5. Output.
-
-
-
-
-
