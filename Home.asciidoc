@@ -28,7 +28,7 @@ In order to successfully detect near misses happening on a intersection, we have
 
 . Input feed processing.
 
-. Areas of Interest selection.
+. https://github.com/incluit/OpenVino-For-SmartCity/wiki/Areas-of-Interest[Areas of Interest selection.]
 
 . https://github.com/incluit/OpenVino-For-SmartCity/wiki/Object-detection[Object detection.]
 
