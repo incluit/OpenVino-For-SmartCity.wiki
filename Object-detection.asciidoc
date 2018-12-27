@@ -4,25 +4,25 @@
 
 The inputs of this stage are the frames of the input feed.
 
-The outputs of this stage are the ROI over the dessired objects, detected by deep learning recognition models. This models are optimized by Intel's Openvino Toolkit.
+The outputs of this stage are the ROI over the dessired objects, detected by deep learning recognition models. These models are optimized by Intel's Openvino Toolkit.
 
-As we are attempting to detect near misses on a intersection, we first focused on Vehicle and Pedestrians Detection. We intent to be able to use diferent conbination of detection models and compare their result.
+As we are attempting to detect near misses on an intersection, we focused first on Vehicles and Pedestrians Detection. We intent to be able to use different combinations of detection models and compare their results.
 
-At first we research 2 different aproaches:
+At first, we researched 2 different approaches:
 
 . Use dedicated model for each set of objects (Vehicles, Pedestrians, ..) in parallel.
 
 . Use a general detection model. 
 
-Uising dedicated models is supposed to be more time efficient, but the existing detection networks are not detecting consistently on several testing set selected.
+Using dedicated models is supposed to be more time efficient, but the existing detection networks are not detecting consistently on several testing sets selected.
 
-General detection models, like Yolo v3, are more accurate but slow. The trade of for accuracy is speed. Yolo is able to detect up to 80 different objects.
+General detection models, like Yolo v3, are more accurate but slow. The trade-off for accuracy is speed. Yolo is able to detect up to 80 different objects.
 
-To make testing over the 2 approaches, we've split the repo in two branches.
+To perform the testing over the 2 approaches, we created two branches in the repo.
 
 == Vehicle and Pedestrian detection.
 
-As mentioned, the start-up point for this project is the https://github.com/intel-iot-devkit/inference-tutorials-generic/tree/openvino_toolkit_r4_0/car_detection_tutorial/step_4[STEP 4] of the Car detection tutorial of Intel's Openvino Inferrence.
+As mentioned, the start-up point for this project is the https://github.com/intel-iot-devkit/inference-tutorials-generic/tree/openvino_toolkit_r4_0/car_detection_tutorial/step_4[STEP 4] of the Car detection tutorial of Intel's OpenVino Inference.
 
 Milestones:
 
@@ -46,17 +46,18 @@ Models tested to detect pedestrians:
 
 == General object detection - Yolo and Tiny yolo v3.
 
-To use Yolo and Tiny Yolo (v3) with Openvino Inference Engine, we had to run the model optimizer of the Yolo model. But first, we have to set up the Yolo model:
+To use Yolo and Tiny Yolo (v3) with the OpenVino Inference Engine, we had to run the model optimizer of the Yolo model. But first, we have to set up the Yolo model:
 
-First, go to a desired folder to clone de Yolo model repository:
+First, go to a desired folder to clone the Yolo model repository:
 ....
 git clone https://github.com/mystic123/tensorflow-yolo-v3.git
 ....
-Then:
-Download COCO class names file:
+
+Then, Download COCO class names file:
 ....
 wget https://raw.githubusercontent.com/pjreddie/darknet/master/data/coco.names
 ....
+
 Download binary file with desired weights:
 ....
 mkdir weights
@@ -65,6 +66,7 @@ wget https://pjreddie.com/media/files/yolov3.weights
 wget https://pjreddie.com/media/files/yolov3-tiny.weights
 cd ..
 ....
+
 Now run:
 ....
 mkdir pbmodels
@@ -94,9 +96,9 @@ python3 convert_weights_pb.py \
 --output_graph pbmodels/frozen_tiny_yolo_v3.pb
 ....
 
-Now we have our 2 .pb files to run Model optimizer.
+Now we have our 2 `.pb` files to run Model optimizer.
 
-Be awere to change <PATH-TO-Openvino-For-SmartCity> for your absolute path to that folder.
+Be aware to change <PATH-TO-Openvino-For-SmartCity> for your absolute path to that folder.
 
 Then run:
 ....
