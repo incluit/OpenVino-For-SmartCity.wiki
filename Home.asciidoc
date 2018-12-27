@@ -80,6 +80,7 @@ Models tested to detect vehicles:
 Models tested to detect pedestrians:
 
 * person-detection-retail-0013
+
 * pedestrian-detection-adas-0002
  
 
