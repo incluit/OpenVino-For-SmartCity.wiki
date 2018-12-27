@@ -1,0 +1,22 @@
+= Areas of Interest
+== Introduction
+This stage consists of grabbing the first frame of a video sequence (or a single image) and let the user draw the areas of interest, which, in this case, are sidewalks and streets.
+
+The idea of this stage is to define regions where pedestrians and cars should be, to get information or raise alarm if i.e. a car goes on a sidewalk. With these regions defined we could also trim or mask the original frames to reduce the computing times of the inference and future image processing that we will have to do.
+
+== Usage
+When running the program with the `-show_selection` flag, the user will be prompted to draw on the image the regions considered sidewalks by clicking with the left mouse button (with at least 3 points). By pressing `c`, the area will be closed and the user will be able to define a new sidewalk. 
+
+image::https://github.com/incluit/OpenVino-For-SmartCity/blob/master/images/drawer1.png[Select sidewalks]
+
+By pressing `f`, the user will be prompted to draw the streets exactly as before, but now, when pressing 'c', the user will be asked to enter the street orientation (`n`, `s`, `e`, `w`). When pressing any of those 4 keys, the area will get closed and the user will be able to draw a new area or finish this process by pressing `f`.
+
+image::https://github.com/incluit/OpenVino-For-SmartCity/blob/master/images/drawer2.png[Finish drawing]
+
+Then, press any key to proceed to the object detection module:
+
+image::https://github.com/incluit/OpenVino-For-SmartCity/blob/master/images/drawer3.png[Proceed to object detection]
+
+== Implementation
+
+The functionality of this module is done in file `src/drawer.{cpp,hpp}` and in `src/main.cpp` under the comment __Define regions of interest__
