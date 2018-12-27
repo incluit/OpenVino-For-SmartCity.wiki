@@ -61,7 +61,15 @@ To make testing over the 2 approaches, we've split the repo in two branches.
 
 = Vehicle and Pedestrian detection.
 
+As mentioned, the start-up point for this project is the https://github.com/intel-iot-devkit/inference-tutorials-generic/tree/openvino_toolkit_r4_0/car_detection_tutorial/step_4[STEP 4] of the Car detection tutorial of Intel's Openvino Inferrence.
 
+Milestones:
+
+. Add PedestriansDetection class (Similar to VehicleDetection class).
+
+. Delete VehicleAttribsDetection. Not used on this scope.
+
+. Structural changes on the example workflow. Made a second pipeline to process pedestrian in parallel, using the same input frames as the Vehicle detection class.
  
 
 = 4. Bussines logic.
