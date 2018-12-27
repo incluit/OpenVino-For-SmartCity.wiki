@@ -46,5 +46,22 @@ Models tested to detect pedestrians:
 
 == General object detection - Yolo and Tiny yolo v3.
 
+To use Yolo and Tiny Yolo (v3) with Openvino Inference Engine, we had to run the model optimizer of the Yolo model. But first, we have to set up the Yolo model:
+
+First, go to a desired folder to clone de Yolo model repository:
+....
+git clone https://github.com/mystic123/tensorflow-yolo-v3.git
+....
+Then:
+Download COCO class names file:
+....
+wget https://raw.githubusercontent.com/pjreddie/darknet/master/data/coco.names
+....
+Download binary file with desired weights:
+....
+wget https://pjreddie.com/media/files/yolov3.weights
+wget https://pjreddie.com/media/files/yolov3-tiny.weights
+....
+
 
  
