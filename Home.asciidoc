@@ -1,6 +1,6 @@
-== Welcome to the OpenVino-For-SmartCity wiki!
+= Welcome to the OpenVino-For-SmartCity wiki!
 
-= Documentation links
+== Documentation links
 
 **Openvino inferrence pre-loaded examples:**
 
@@ -22,7 +22,7 @@ https://github.com/mystic123/tensorflow-yolo-v3
 
 https://pjreddie.com/darknet/yolo/
 
-= Near misses project
+== Near misses project
 
 In order to successfully detect near misses happening on a intersection, we have splitted the project in 5 stages.
 
@@ -36,12 +36,12 @@ In order to successfully detect near misses happening on a intersection, we have
 
 . Output.
 
-= 1. Input feed processing.
+== 1. Input feed processing.
 
-= 2. Areas of Interest selection.
+== 2. Areas of Interest selection.
 
-= 3. Object detection.
+== 3. Object detection.
 
-= 4. Business logic.
+== 4. Business logic.
 
-= 5. Output.
+== 5. Output.
