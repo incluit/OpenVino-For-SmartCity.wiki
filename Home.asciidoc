@@ -1,0 +1,74 @@
+== Welcome to the OpenVino-For-SmartCity wiki!
+
+= Documentation links
+
+Openvino inferrence pre-loaded examples
+
+https://github.com/intel-iot-devkit/inference-tutorials-generic/tree/openvino_toolkit_r4_0
+
+Inferrence engine samples - (Yolo v3 object detection demo)
+
+https://software.intel.com/en-us/articles/OpenVINO-InferEngine
+
+Model Optimizer to conver Tensorflow models (Yolo v3)
+
+https://software.intel.com/en-us/articles/OpenVINO-Using-TensorFlow
+
+Tensorflow Yolo v3 repo
+
+https://github.com/mystic123/tensorflow-yolo-v3
+
+Yolo v3 docs
+
+https://pjreddie.com/darknet/yolo/
+
+= Near misses project
+In order to successfully detect near misses happening on a intersection, we have slip the project in 5 stages.
+
+. Input feed processing.
+
+. Interest area selection.
+
+. Object detection.
+
+. Bussines logic.
+
+. Output.
+
+= 1. Input feed processing.
+
+= 2. Interest area selection.
+
+= 3. Object detection.
+
+The inputs of this stage are the frames of the input feed.
+
+The outputs of this stage are the ROI over the dessired objects, detected by deep learning recognition models. This models are optimized by Intel's Openvino Toolkit.
+
+As we are attempting to detect near misses on a intersection, we first focused on Vehicle and Pedestrians Detection. We intent to be able to use diferent conbination of detection models and compare their result.
+
+At first we research 2 different aproaches:
+
+. Use dedicated model for each set of objects (Vehicles, Pedestrians, ..) in parallel.
+
+. Use a general detection model. 
+
+Uising dedicated models is supposed to be more time efficient, but the existing detection networks are not detecting consistently on several testing set selected.
+
+General detection models, like Yolo v3, are more accurate but slow. The trade of for accuracy is speed. Yolo is able to detect up to 80 different objects.
+
+To make testing over the 2 approaches, we've split the repo in two branches.
+
+= Vehicle and Pedestrian detection.
+
+
+ 
+
+= 4. Bussines logic.
+
+= 5. Output.
+
+
+
+
+
