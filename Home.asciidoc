@@ -70,6 +70,17 @@ Milestones:
 . Delete VehicleAttribsDetection. Not used on this scope.
 
 . Structural changes on the example workflow. Made a second pipeline to process pedestrian in parallel, using the same input frames as the Vehicle detection class.
+
+. Change FLAGS to run Pedestrian models.
+
+Models tested to detect vehicles:
+
+* vehicle-detection-adas-0002
+
+Models tested to detect pedestrians:
+
+* person-detection-retail-0013
+* pedestrian-detection-adas-0002
  
 
 = 4. Bussines logic.
