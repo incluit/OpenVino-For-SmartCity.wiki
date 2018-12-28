@@ -138,7 +138,10 @@ While running vehicle and pedestrian detection in parallel works at ~30fps, the 
 === Videos
 
 Vehicle and Pedestrian detection running on CPU:
+
 video::g_fm8at3m2Y[youtube]
+
+<video id="sampleMovie" src="https://youtu.be/g_fm8at3m2Y" controls></video>
 
 Vehicle and Pedestrian detection running on CPU and GPU:
 VIDEO
