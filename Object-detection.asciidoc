@@ -141,18 +141,38 @@ While running vehicle and pedestrian detection in parallel works at ~30fps, the 
 
 image:http://img.youtube.com/vi/jd8rfIJGfUo/0.jpg[link="https://youtu.be/jd8rfIJGfUo"]
 
+....
+./intel64/Release/smart_city_tutorial -m $mVDR16 -d CPU -m_p $person216 -d_p CPU -i '../data/video1_640x320.mp4' -n_async 1
+....
+
 * Vehicle and Pedestrian detection running on CPU (asynchronously):
 
 image:http://img.youtube.com/vi/YYiFZp9Bbak/0.jpg[link="https://youtu.be/YYiFZp9Bbak"]
+
+....
+./intel64/Release/smart_city_tutorial -m $mVDR16 -d CPU -m_p $person216 -d_p CPU -i '../data/video1_640x320.mp4' -n_async 16
+....
 
 * Vehicle and Pedestrian detection running on CPU and GPU:
 
 image:http://img.youtube.com/vi/m0sBCsphBrg/0.jpg[link="https://youtu.be/m0sBCsphBrg"]
 
+....
+./intel64/Release/smart_city_tutorial -m $mVDR16 -d GPU -m_p $person216 -d_p CPU -i '../data/video1_640x320.mp4' -n_async 16
+....
+
 * Vehicle and Pedestrian detection running on GPU and MYRIAD:
 
 image:http://img.youtube.com/vi/m38uk87Jg4s/0.jpg[link="https://youtu.be/m38uk87Jg4s"]
 
+....
+./intel64/Release/smart_city_tutorial -m $mVDR16 -d GPU -m_p $person216 -d_p MYRIAD -i '../data/video1_640x320.mp4' -n_async 16
+....
+
 * Yolov3 running on GPU (FP16):
 
 image:http://img.youtube.com/vi/4SfcC2MTHYU/0.jpg[link="https://youtu.be/4SfcC2MTHYU"]
+
+....
+./intel64/Release/smart_city_tutorial -m ../../tensorflow-yolo-v3/lrmodels/YoloV3/FP16/frozen_yolo_v3.xml -d GPU -i ../data/video1_640x320.mp4 
+....
