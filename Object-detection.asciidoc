@@ -137,15 +137,22 @@ While running vehicle and pedestrian detection in parallel works at ~30fps, the 
 
 === Videos
 
-Vehicle and Pedestrian detection running on CPU (synchronously):
+* Vehicle and Pedestrian detection running on CPU (synchronously):
 
-image:https://github.com/incluit/OpenVino-For-SmartCity/blob/master/images/Vehicle%20and%20Pedestrian%20detection%20performance.png[link="https://www.youtube.com/watch?v=g_fm8at3m2Y"]
+image:http://img.youtube.com/vi/jd8rfIJGfUo/0.jpg[link="https://youtu.be/jd8rfIJGfUo"]
 
+* Vehicle and Pedestrian detection running on CPU (asynchronously):
 
-Vehicle and Pedestrian detection running on CPU (asynchronously):
+image:http://img.youtube.com/vi/YYiFZp9Bbak/0.jpg[link="https://youtu.be/YYiFZp9Bbak"]
 
-Vehicle and Pedestrian detection running on CPU and GPU:
+* Vehicle and Pedestrian detection running on CPU and GPU:
 
-Vehicle and Pedestrian detection running on GPU and MYRIAD:
+image:http://img.youtube.com/vi/m0sBCsphBrg/0.jpg[link="https://youtu.be/m0sBCsphBrg"]
 
-Yolov3 running on GPU (FP16):
+* Vehicle and Pedestrian detection running on GPU and MYRIAD:
+
+image:http://img.youtube.com/vi/m38uk87Jg4s/0.jpg[link="https://youtu.be/m38uk87Jg4s"]
+
+* Yolov3 running on GPU (FP16):
+
+image:http://img.youtube.com/vi/4SfcC2MTHYU/0.jpg[link="https://youtu.be/4SfcC2MTHYU"]
