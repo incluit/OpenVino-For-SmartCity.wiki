@@ -16,7 +16,8 @@ To take advantage of the Intel hardware, we use dlib's object tracking that make
 
 Also, we have to set the environmental variables for TBB, by running:
 
-....bash
+[bash]
+....
 source /opt/intel/compilers_and_libraries/linux/tbb/bin/tbbvars.sh intel64
 ....
 
