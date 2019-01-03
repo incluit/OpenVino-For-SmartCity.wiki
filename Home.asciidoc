@@ -30,7 +30,9 @@ In order to successfully detect near misses happening on a intersection, we have
 
 . https://github.com/incluit/OpenVino-For-SmartCity/wiki/Areas-of-Interest[Areas of Interest selection.]
 
-. https://github.com/incluit/OpenVino-For-SmartCity/wiki/Object-detection[Object detection.]
+. https://github.com/incluit/OpenVino-For-SmartCity/wiki/Object-detection[Object Detection.]
+
+. https://github.com/incluit/OpenVino-For-SmartCity/wiki/Object-Tracking[Object Tracking.]
 
 . Business logic.
 
