@@ -4,7 +4,7 @@
 
 The inputs of this stage are the frames of the input feed.
 
-The outputs of this stage are the ROI over the dessired objects, detected by deep learning recognition models. These models are optimized by Intel's Openvino Toolkit.
+The outputs of this stage are the ROI over the desired objects, detected by deep learning recognition models. These models are optimized by Intel's OpenVINO Toolkit.
 
 As we are attempting to detect near misses on an intersection, we focused first on Vehicles and Pedestrians Detection. We intent to be able to use different combinations of detection models and compare their results.
 
