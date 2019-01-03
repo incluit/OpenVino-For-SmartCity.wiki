@@ -1,4 +1,4 @@
-= Object tracking
+= Object Tracking
 
 == Introduction
 
@@ -12,7 +12,7 @@ EXPAND
 
 Add this to main README later.
 
-To take advantage of the Intel hardware, we use dlib's object tracking that makes use of Intel's MKL library. After installing it, we could check on cmake's output that it was properly linking it but, at runtime, some problems regarding OpenMP popped-up, killing the program. To avoid using OpenMP, we installed https://software.intel.com/en-us/intel-tbb[Intel's TBB], working properly after that.
+To take advantage of the Intel hardware, we use dlib's object tracking that makes use of https://software.intel.com/en-us/mkl[Intel's MKL] library. After installing it, we could check on cmake's output that it was properly linking it but, at runtime, some problems regarding OpenMP popped-up, killing the program. To avoid using OpenMP, we installed https://software.intel.com/en-us/intel-tbb[Intel's TBB], working properly after that.
 
 Also, we have to set the environmental variables for TBB, by running:
 
@@ -22,3 +22,5 @@ source /opt/intel/compilers_and_libraries/linux/tbb/bin/tbbvars.sh intel64
 ....
 
 You could also add that to your .bashrc after the line that sets up OpenVINO's variables.
+
+By using MKL+TBB it works twice as fast than with OpenBLAS (from 7-8 to 14-15 fps).
