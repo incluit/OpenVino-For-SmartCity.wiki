@@ -52,9 +52,11 @@ Milestones:
 
 . Moved Processing logic from main.cpp to BaseDetection.
 
+
 Models tested to detect vehicles:
 
 * vehicle-detection-adas-0002
+
 
 Models tested to detect pedestrians:
 
@@ -62,15 +64,19 @@ Models tested to detect pedestrians:
 
 * pedestrian-detection-adas-0002
 
+
 Models tested to detect vehicles and pedestrians:
 
 * person-vehicle-bike-detection-crossroad-0078
 
+
 To see how the iference logic is implented on the project see ObjectDetecion class.
+
 
 == General object detection - Yolo and Tiny-yolov3.
 
 To use Yolo and Tiny-Yolo(v3) with the OpenVino Inference Engine, we had to run the model optimizer of the Yolo model. But first, we have to set up the Yolo model:
+
 
 First, go to a desired folder to clone the Yolo model repository:
 ....
