@@ -1,4 +1,4 @@
-= Colision Detection
+= Collision Detection
 
 Now that the tracking system can identify an object over different frames, we can add properties to the detected objects.
 Our final goal is to detect near misses on a street crossing, so we first have to be able to detect collisions.
