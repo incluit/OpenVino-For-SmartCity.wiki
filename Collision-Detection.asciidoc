@@ -1,0 +1,16 @@
+= Colision Detection
+
+Now that the tracking system can identify an object over different frames, we can add properties to the detected objects.
+Our final goal is to detect near misses on a street crossing, so we first have to be able to detect collisions.
+
+Milestones:
+
+* Detection of overlapping ROIs.
+* Object trajectory.
+* Velocity vector.
+* Velocity gradient.
+* Indentify different cases of collitions.
+
+As we are using a single camera, in order to prevent a false collision detection, we are using the area of the ROI. We are assuming that an object that is closer to the camera has a bigger ROI. This means that if the ROIs areas ar to different in size, there is no colition between the 2 objects.
+
+To add a second verification, we intent to use the velocity gradient. A colision between 2 objects usually implies a major variation on the trajectory and the velocity of at least one of the objects.
