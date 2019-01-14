@@ -28,11 +28,13 @@ In order to successfully detect near misses happening on a intersection, we have
 
 . Input feed processing.
 
-. https://github.com/incluit/OpenVino-For-SmartCity/wiki/Areas-of-Interest[Areas of Interest selection.]
+. https://github.com/incluit/OpenVino-For-SmartCity/wiki/0---Areas-of-Interest[Areas of Interest selection.]
 
-. https://github.com/incluit/OpenVino-For-SmartCity/wiki/Object-detection[Object Detection.]
+. https://github.com/incluit/OpenVino-For-SmartCity/wiki/1---Object-detection[Object Detection.]
 
-. https://github.com/incluit/OpenVino-For-SmartCity/wiki/Object-Tracking[Object Tracking.]
+. https://github.com/incluit/OpenVino-For-SmartCity/wiki/2---Object-Tracking[Object Tracking.]
+
+. https://github.com/incluit/OpenVino-For-SmartCity/wiki/3---Collision-Detection[Object Tracking.]
 
 . Business logic.
 
