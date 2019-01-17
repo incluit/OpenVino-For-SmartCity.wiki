@@ -8,9 +8,24 @@ Milestones:
 * Detection of overlapping ROIs.
 * Object trajectory.
 * Velocity vector.
-* Velocity gradient.
+* Velocity gradient (acceleration).
 * Indentify different cases of collitions.
 
 As we are using a single camera, in order to prevent a false collision detection, we are using the area of the ROI. We are assuming that an object that is closer to the camera has a bigger ROI. This means that if the ROIs areas ar to different in size, there is no colition between the 2 objects.
 
 To add a second verification, we intent to use the velocity gradient. A colision between 2 objects usually implies a major variation on the trajectory and the velocity of at least one of the objects.
+
+== Detection of overlapping ROIs
+This is a nice feature to have, its going to be used to filter out collisions of objects that are not on the same plane.
+
+== Object trajectory
+In order to calculate the object trajectory, we first assume the object position as the center of its bounding box. We accumulate positions of previous frames and then make a average in order to filter small detection movements.
+
+== Velocity vector
+With the average position we calculate the instant speed. Taking into account that our time unit is a frame, we calculate the speed as the difference of position of the object measured in two consecutive frames. We also average that speed in order to get a smooth representation. This is due to our main goal is to measure acceleration.
+
+We have to point out that the speed vector measured with the previous method introduce an error due to the perception of the camera. For example, a car that is going on a constant speed towards the camera, is going to move more pixels when its near to the camera. This mean that the speed its not constant measured in pixel/frames, and the acceleration is not 0. 
+To correct this we are normalizing the position_y value with the 1/y factor.
+
+== Acceleration vector
+With the normalized speed we calculate the acceleration as the difference of velocities measured in two consecutive frames. 
