@@ -34,8 +34,12 @@ In order to successfully detect near misses happening on a intersection, we have
 
 . https://github.com/incluit/OpenVino-For-SmartCity/wiki/2-Object-Tracking[Object Tracking.]
 
-. https://github.com/incluit/OpenVino-For-SmartCity/wiki/3---Collision-Detection[Object Tracking.]
+. https://github.com/incluit/OpenVino-For-SmartCity/wiki/3---Collision-Detection[Collision Detection.]
+
+. https://github.com/incluit/OpenVino-For-SmartCity/wiki/4-Near-Misses[Near Misses.]
 
 . Business logic.
 
 . Output.
+
+. https://github.com/incluit/OpenVino-For-SmartCity/wiki/5-QA-Approach[QA Approach.]
