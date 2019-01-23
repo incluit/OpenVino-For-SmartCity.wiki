@@ -1,4 +1,4 @@
-# NEAR MISSES
+# Near Misses
 Taking into account the parameters defined and described for collision events (see 3. Collision Detection), our initial approach for detecting near misses events we will considered the following scenarios:
 
 1) Cars that are going into cross direction and suddenly decrease their velocity and change their direction to avoid a collision.
