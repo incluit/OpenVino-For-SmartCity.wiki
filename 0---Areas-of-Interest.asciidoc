@@ -26,6 +26,7 @@ In order to handle near misses scenarios, we are adding the possibility to draw 
 . Sidewalks
 . Streets
 . Zebra lines
+
 A set of rules is going to be defined by using this areas. For example:
 . A Car MUST NOT be on a sidewalk.
 . No car and pedestrians simultaneusly.
