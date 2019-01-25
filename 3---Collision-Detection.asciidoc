@@ -29,3 +29,4 @@ To correct this we are normalizing the position_y value with the 1/y factor.
 
 == Acceleration vector
 With the normalized speed we calculate the acceleration as the difference of velocities measured in two consecutive frames. 
+
