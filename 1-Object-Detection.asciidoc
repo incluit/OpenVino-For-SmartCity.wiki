@@ -24,7 +24,7 @@ To perform the testing over the 2 approaches, we created at first two branches i
 
 * Dual model - dual object detection (vehicle-detection-adas-0002 and person-detection-retail-0013) this could be improve to use more models.
 
-* Yolo v3 detection model.
+* *Yolo v3 detection model.*
 
 == Vehicle and Pedestrian detection.
 
@@ -73,7 +73,7 @@ Models tested to detect vehicles and pedestrians:
 To see how the iference logic is implented on the project see ObjectDetecion class.
 
 
-== General object detection - Yolo and Tiny-yolov3.
+== General object detection - Yolo and Tiny-yolo - (Version 3). 
 
 To use Yolo and Tiny-Yolo(v3) with the OpenVino Inference Engine, we had to run the model optimizer of the Yolo model. But first, we have to set up the Yolo model:
 
