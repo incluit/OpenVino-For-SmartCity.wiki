@@ -1,0 +1,3 @@
+= Event Logger
+We have implemented Boost's log module to register events on a unique file.
+You can find the log of your test on 'Openvino-For-SmartCity/build/log' folder.
