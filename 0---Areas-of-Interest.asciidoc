@@ -20,3 +20,13 @@ image::https://github.com/incluit/OpenVino-For-SmartCity/blob/master/images/draw
 == Implementation
 
 The functionality of this module is done in file `src/drawer.{cpp,hpp}` and in `src/main.cpp` under the comment __Define regions of interest__
+
+== Near misses areas
+In order to handle near misses scenarios, we are adding the possibility to draw an interest area on:
+. Sidewalks
+. Streets
+. Zebra lines
+A set of rules is going to be defined by using this areas. For example:
+. A Car MUST NOT be on a sidewalk.
+. No car and pedestrians simultaneusly.
+. A car MUST NOT have 0 velocity on a zebra line.
