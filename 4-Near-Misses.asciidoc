@@ -8,3 +8,5 @@ Taking into account the parameters defined and described for collision events (s
 
 In order to verify the proposed scenarios (3-4), we will need to extend the Areas of Interest by including "Crosswalks" as well as "No Street Area". This second case will be helpful, for example, to detect train tracks as dangerous zones.
 
+== Actual Status
+For now, we consider that a vehicle is in a 'near-miss situation' when a sudden change in its speed occurs, meaning that it stopped or got hit by something else. We only draw these situations when there are overlapping ROIs. 
