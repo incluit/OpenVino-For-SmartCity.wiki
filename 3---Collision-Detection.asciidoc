@@ -30,3 +30,10 @@ To correct this we are normalizing the position_y value with the 1/y factor.
 == Acceleration vector
 With the normalized speed we calculate the acceleration as the difference of velocities measured in two consecutive frames. 
 
+== Collisions
+
+We consider that a vehicle is in a dangerous situation when there's a jump in the acceleration. We define this jump as the difference between the current frame acceleration and the average of the previous three, is this difference is bigger than an arbitrary and empirical defined value, then we consider it for a possible collision. Finally, if the ROI of an object marked as in a dangerous situation overlaps with any other ROI, we consider it a near-miss and, if this other object is also marked, we consider it a collision.
+
+As an example of our analysis we can see the van's speed and acceleration in the following image, and we can identify the peaks in the acceleration. The evolution of the speed matches the behaviour of the van. It appears in the scene going downwards at a ~constant speed, before crashing with the other car, it brakes, slowing down a bit and, finally, a sudden increase in the speed when the crash happens.
+
+image::https://github.com/incluit/OpenVino-For-SmartCity/blob/master/images/graph.gif[graph]
