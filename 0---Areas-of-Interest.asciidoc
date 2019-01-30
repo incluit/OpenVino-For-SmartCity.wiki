@@ -1,21 +1,40 @@
 = Areas of Interest
 == Introduction
-This stage consists of grabbing the first frame of a video sequence (or a single image) and let the user draw the areas of interest, which, in this case, are sidewalks and streets.
+This stage consists of grabbing the first frame of a video sequence (or a single image) and let the user draw the areas of interest, which, in this case, are sidewalks, crosswalks and streets.
 
 The idea of this stage is to define regions where pedestrians and cars should be, to get information or raise alarm if i.e. a car goes on a sidewalk. With these regions defined we could also trim or mask the original frames to reduce the computing times of the inference and future image processing that we will have to do.
 
 == Usage
-When running the program with the `-show_selection` flag, the user will be prompted to draw on the image the regions considered sidewalks by clicking with the left mouse button (with at least 3 points). By pressing `c`, the area will be closed and the user will be able to define a new sidewalk. 
+=== Cropping
+When running the program with the `-show_selection` flag, the user will be prompted to draw on the image a rectangle where to focus the detection, by dragging and dropping with the mouse click.
 
-image::https://github.com/incluit/OpenVino-For-SmartCity/blob/master/images/drawer1.png[Select sidewalks]
+image::https://github.com/incluit/OpenVino-For-SmartCity/blob/master/images/drawer1.png[Crop]
 
-By pressing `f`, the user will be prompted to draw the streets exactly as before, but now, when pressing 'c', the user will be asked to enter the street orientation (`n`, `s`, `e`, `w`). When pressing any of those 4 keys, the area will get closed and the user will be able to draw a new area or finish this process by pressing `f`.
+You can press `Del` to start over and `F` to finish.
 
-image::https://github.com/incluit/OpenVino-For-SmartCity/blob/master/images/drawer2.png[Finish drawing]
+image::https://github.com/incluit/OpenVino-For-SmartCity/blob/master/images/drawer2.png[Del]
 
-Then, press any key to proceed to the object detection module:
+=== Drawing
+After that the user will be prompted to draw the regions of interest that will add info to the near-misses logic, being:
 
-image::https://github.com/incluit/OpenVino-For-SmartCity/blob/master/images/drawer3.png[Proceed to object detection]
+. Streets by pressing `S` (default)
+. Sidewalks by pressing `W`
+. Crosswalks by pressing `Z`
+
+By clicking with the left mouse button the user can draw the contours of the regions (with at least 3 points). By pressing `Del` you can erase the last point drawn. By pressing `N`, the area will be closed and the user will be able to define a new area, of any kind. Particularly, when drawing streets (after pressing `N`), the user will be prompted to define an orientation for  it (`n`, `s`, `e`, `w`). To finish this process and proceed, press `F`
+
+image::https://github.com/incluit/OpenVino-For-SmartCity/blob/master/images/drawer3.png[Streets]
+image::https://github.com/incluit/OpenVino-For-SmartCity/blob/master/images/drawer4.png[Sidewalks]
+image::https://github.com/incluit/OpenVino-For-SmartCity/blob/master/images/drawer5.png[Crosswalks]
+
+A new window will pop-up with every area drawn when the process is done.
+
+image::https://github.com/incluit/OpenVino-For-SmartCity/blob/master/images/drawer6.png[Crosswalks]
+
+=== Detection or Tracking
+On the next stage (detection and/or tracking), the rectangle where this process is being done will be slightly highlighted and no detection will be done outside of it.
+
+image::https://github.com/incluit/OpenVino-For-SmartCity/blob/master/images/drawer7.png[Highlight]
 
 == Implementation
 
@@ -28,8 +47,8 @@ In order to handle near misses scenarios, we are adding the possibility to draw 
 . Streets
 . Crosswalks
 
-A set of rules is going to be defined by using this areas. For example:
+A set of rules is going to be defined by using these areas. For example:
 
 . A Car MUST NOT be on a sidewalk.
-. No car and pedestrians simultaneusly.
+. No car and pedestrians simultaneously on a crosswalk.
 . A car MUST NOT have 0 velocity on a crosswalk.
