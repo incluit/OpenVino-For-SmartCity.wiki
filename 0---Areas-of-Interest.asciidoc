@@ -1,5 +1,6 @@
 = Areas of Interest
 == Introduction
+
 In first instance, defining areas of interest (AoI) will allow us to delimit the space where the object detection will take place, so then all objects that pass through or stay within the AoI will be properly identified and tracked. One of the main benefits of defining these areas of interest, is that will help us to optimize and focus the precision of the detection model into a specific space, reducing the margin of error (false positives, misdetection, etc). With these regions defined we could also trim or mask the original frames to reduce the computing times of the inference and future image processing that we will have to do.
 
 In second place, we need to define the different areas of interest that might be involved in an intersection. For this, we will initially considered AoI the following categories: sidewalks, crosswalks, street. In the particular case of a street,  we will be able to differentiate its orientation (east, west, north, south). Taking into account these criterias for defining AoI, we are in a position to define rules for considering  dangerous situations scenarios, such as: car going from the street to the sidewalks when pedestrians are being detected there.
