@@ -9,11 +9,11 @@ Milestones:
 * Object trajectory.
 * Velocity vector.
 * Velocity gradient (acceleration).
-* Indentify different cases of collitions.
+* Identify different cases of collisions.
 
-As we are using a single camera, in order to prevent a false collision detection, we are using the area of the ROI. We are assuming that an object that is closer to the camera has a bigger ROI. This means that if the ROIs areas ar to different in size, there is no colition between the 2 objects.
+As we are using a single camera, in order to prevent a false collision detection, we are using the area of the ROI. We are assuming that an object that is closer to the camera has a bigger ROI. This means that if the ROIs areas are too different in size, there is no collision between the 2 objects.
 
-To add a second verification, we intent to use the velocity gradient. A colision between 2 objects usually implies a major variation on the trajectory and the velocity of at least one of the objects.
+To add a second verification, we intent to use the velocity gradient. A collision between 2 objects usually implies a major variation on the trajectory and the velocity of at least one of the objects.
 
 == Detection of overlapping ROIs
 This is a nice feature to have, its going to be used to filter out collisions of objects that are not on the same plane.
