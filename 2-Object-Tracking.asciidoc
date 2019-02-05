@@ -6,7 +6,7 @@ The inputs of this stage are the ROIs from the detection stage.
 
 The outputs of this stage are a new ROI over the tracked objects along with an ID that identifies it.
 
-The basic idea is use the detection models to identify objects on the input feed. We run the inference process on each frame until we have a detection. Then we add that ROI to the tracker system and start tracking it over the following frames. We keep running the inference process onces in a while (a variable X ammount of frame) to feedback the tracker with the new information:
+The basic idea is use the detection models to identify objects on the input feed. We run the inference process on each frame until we have a detection. Then we add that ROI to the tracker system and start tracking it over the following frames. We keep running the inference process once in a while (a variable X ammount of frame) to feedback the tracker with the new information:
 
 . If there is a new object, add it to the tracking system.
 . If the tracker lost the object, add it again. 
