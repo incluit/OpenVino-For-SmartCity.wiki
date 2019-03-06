@@ -39,7 +39,7 @@ Then, move to the /scripts folder inside the project:
 
 [source,bash]
 ----
-cd {$Path-to-OpenVINO-For-SmartCity-folder}/scripts
+cd {$Path-to-OpenVINO-For-SmartCity-folder}/scripts/p-envs
 ----
 
 Now install virtualenv package for python and create a new virtual environment:
