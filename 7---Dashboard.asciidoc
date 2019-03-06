@@ -1,1 +1,17 @@
 = Dashboard
+
+As it is mentioned on the main README file, we have implemented a dashboard in order to have a deeper insight on those variables that trigger a nearmiss situation.
+
+== Technology
+
+Our main goal was to develop a real-time dashboard, that enable a side-by-side view of a collision/near-miss event and the representation of the internal variables of the tracked objects that played a part on those events.
+We chose a Python library called dash(plotly) to develop the dashboard. Dash is a web framework for dashboards. It has support for real-time and it easy to implement on python.
+To feed de dash webapp we the app's data, we integrated a database. This decition was focused on the scalability of the project.
+We added support for MongoDB, which is a noSQL database document oriented. MongoDB y fast and light enough for our application. 
+We integrated MongoDB drivers for C++ and we have written a script to manage this packages on Ubuntu 16.04.
+On the Tracker.cpp file, we log to MongoDB events, tracker's data and collision data on different collections.
+Then we wrote the necessary queries on a file "mongo.py" and the dashboard on a "graph.py". Both files are on the /scripts folder of the project.
+In order to keep clean the project repository we have not add the full python environment used to run the graph.py script, but a "requirements.txt" file is included.
+
+== Instalation
+
