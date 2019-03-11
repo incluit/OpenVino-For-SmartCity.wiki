@@ -3,11 +3,9 @@
 Taking into account the parameters defined and described for collision events (see 3. Collision Detection), our initial approach for detecting near misses will consider the following scenarios:
 
 1. Cars that are going through an intersection (in perpendicular directions) and suddenly decrease their velocity and change their direction to avoid a collision.
-2. Pedestrians crossing the street without using the crosswalk.
-3. Cars that go out of the street in direction to sidewalk or "no street" area.
-4. Cars that don't decrease velocity when approaching an intersection with people passing through crosswalks. 
+2. Cars approaching to the crosswalk while pedestrians are crossing the street.
 
-In order to verify the proposed scenarios (3-4), we will need to extend the Areas of Interest by including "Crosswalks" as well as "No Street Area". This second case will be helpful, for example, to detect train tracks as dangerous zones.
-
-== Actual Status
-For now, we consider that a vehicle is in a 'near-miss situation' when a sudden change in its speed occurs, meaning that it stopped or got hit by something else. We only draw these situations when there are overlapping ROIs. 
+In order to optimize the Near Misses detection,  we are aiming to
+a) Extend the Areas of Interest interaction along with the OpenVINO's detection model, (i.e) by including "No Street Area" (for train rails) as AoI, and being able to detect when a vehicle has suddenly change street lane to the opposite direction. 
+b) Detect when pedestrians are crossing the street without using crosswalk.
+ 
