@@ -6,6 +6,6 @@ Taking into account the parameters defined and described for collision events (s
 2. Cars approaching to the crosswalk while pedestrians are crossing the street.
 
 In order to optimize the Near Misses detection,  we are aiming to
-a) Extend the Areas of Interest interaction along with the OpenVINO's detection model, (i.e) by including "No Street Area" (for train rails) as AoI, and being able to detect when a vehicle has suddenly change street lane to the opposite direction. 
-b) Detect when pedestrians are crossing the street without using crosswalk.
+* Extend the Areas of Interest interaction along with the OpenVINO's detection model, (i.e) by including "No Street Area" (for train rails) as AoI, and being able to detect when a vehicle has suddenly change street lane to the opposite direction. 
+* Detect when pedestrians are crossing the street without using crosswalk.
  
