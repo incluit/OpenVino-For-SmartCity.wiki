@@ -1,0 +1,6 @@
+= Dangerouness Metric
+
+As a starting point for this POC we wanted to be able to clasify intersections by its dangerouness.
+In order to do that, after identifiying those situations (collsions and near misses), we created a metric to weight those events. 
+Each events it is registered and scored.
+
