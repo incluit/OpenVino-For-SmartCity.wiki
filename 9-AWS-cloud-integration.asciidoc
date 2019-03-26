@@ -17,3 +17,5 @@ We have leveraged the AWS IoT framework to speed up development:
 == Kibana
 
 Cloud dashboarding was delivered using kibana near-realtime dashboards.
+
+image::https://github.com/incluit/OpenVino-For-SmartCity/blob/master/images/kibana.png[kibana dashboard]
