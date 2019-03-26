@@ -1,3 +1,19 @@
 = AWS Cloud integration
 
+image::https://github.com/incluit/OpenVino-For-SmartCity/blob/master/images/cloud-architecture.png[cloud architecture]
 
+We have leveraged the AWS IoT framework to speed up development:
+
+* AWS IoT Core:
+** AWS IoT certificates: encripted connection from thing to mqtt broker.
+** Things management: groups and policies.
+** MQTT broker
+** AWS IoT actions and rules: redirect information to AWS elasticsearch service
+
+* AWS elasticsearch service:
+** Data stored and indexed throught elasticsearch
+** Analytics with Kibana
+
+== Kibana
+
+Cloud dashboarding was delivered using kibana near-realtime dashboards.
