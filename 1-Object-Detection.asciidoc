@@ -210,5 +210,5 @@ image:http://img.youtube.com/vi/m38uk87Jg4s/0.jpg[link="https://youtu.be/m38uk87
 image:http://img.youtube.com/vi/4SfcC2MTHYU/0.jpg[link="https://youtu.be/4SfcC2MTHYU"]
 
 ....
-./intel64/Release/smart_city_tutorial -m ../../tensorflow-yolo-v3/lrmodels/YoloV3/FP16/frozen_yolo_v3.xml -d GPU -i ../data/video1_640x320.mp4 
+./intel64/Release/smart_city_tutorial -m_y ../../tensorflow-yolo-v3/lrmodels/YoloV3/FP16/frozen_yolo_v3.xml -d_y GPU -i ../data/video1_640x320.mp4 
 ....
