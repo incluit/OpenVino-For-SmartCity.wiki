@@ -19,7 +19,7 @@ First, it is necesary to install mongodb and mongocxx libraries. Run the followi
 
 [source,bash]
 ----
-sudo ./scripts/mongocxx-install.sh
+source ./scripts/mongocxx-install.sh
 ----
 
 In order to manualy run Mongodb:
