@@ -20,11 +20,9 @@ General detection models, like Yolo v3, are more accurate but still run slow. Th
 
 To test the 2 approaches, we created two branches in the repo. We added support for the yolo v3 model to the master branch. In addition, we have added support for other single-model/multiple-object-detection included in the Openvino toolkit. This means that the project supports:
 
-·        Single model - multiple object detection (person-vehicle-bike-detection-crossroad-0078)
-
-·        Dual model - dual object detection (vehicle-detection-adas-0002 and person-detection-retail-0013) this could still be improved to use more models.
-
-·        Yolo v3 detection model.
+* Single model - multiple object detection (person-vehicle-bike-detection-crossroad-0078)
+* Dual model - dual object detection (vehicle-detection-adas-0002 and person-detection-retail-0013) this could still be improved to use more models.
+* Yolo v3 detection model.
 
 == Vehicle and Pedestrian detection.
 
@@ -32,25 +30,25 @@ As mentioned, the start-up point for this project is the https://github.com/inte
 
 Milestones:
 
-. Add PedestriansDetection class (Similar to VehicleDetection class).
+* Add PedestriansDetection class (Similar to VehicleDetection class).
 
-. Delete VehicleAttribsDetection. Not used on this scope.
+* Delete VehicleAttribsDetection. Not used on this scope.
 
-. Structural changes on the example workflow. Made a second pipeline to process pedestrian in parallel, using the same input frames as the Vehicle detection class.
+* Structural changes on the example workflow. Made a second pipeline to process pedestrian in parallel, using the same input frames as the Vehicle detection class.
 
-. Change FLAGS to run Pedestrian models.
+* Change FLAGS to run Pedestrian models.
 
-. Rewrite Pedestrian and Vehicle class to fit both in a new class, ObjectDetection class.
+* Rewrite Pedestrian and Vehicle class to fit both in a new class, ObjectDetection class.
 
-. Made changes on BaseDetection to make YoloDetection class inherited from it.
+* Made changes on BaseDetection to make YoloDetection class inherited from it.
 
-. YoloDetection class.
+* YoloDetection class.
 
-. Made files for each new class (object_detection.hpp, yolo_detection.cpp).
+* Made files for each new class (object_detection.hpp, yolo_detection.cpp).
 
-. Made file for Yolo v3 labels identification.
+* Made file for Yolo v3 labels identification.
 
-. Moved Processing logic from main.cpp to BaseDetection.
+* Moved Processing logic from main.cpp to BaseDetection.
 
 
 Models tested to detect vehicles:
