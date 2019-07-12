@@ -4,27 +4,27 @@
 
 The inputs of this stage are the frames of the input feed.
 
-The outputs of this stage are the ROI over the desired objects, detected by deep learning recognition models. These models are optimized by Intel's OpenVINO Toolkit.
+The outputs of this stage are the ROI over the desired objects, detected by deep learning recognition models. These models are optimized by Intel’s OpenVINO Toolkit.
 
-As we are attempting to detect near misses on an intersection, we focused first on Vehicles and Pedestrians Detection. We intent to be able to use different combinations of detection models and compare their results.
+As we attempt to detect near misses in an intersection, we first focused on Vehicles and Pedestrians Detection. We intend to be able to use different combinations of detection models and compare the results.
 
-At first, we researched 2 different approaches:
+We researched 2 different approaches:
 
-. Use dedicated model for each set of objects (Vehicles, Pedestrians, ..) in parallel.
+1.     Use a dedicated model for each set of objects (Vehicles, Pedestrians, ..) in parallel.
 
-. Use a general detection model. 
+2.     Use a general detection model.
 
-Using dedicated models is supposed to be more time efficient, but the existing detection networks are not detecting consistently on several testing sets selected.
+Using dedicated models is supposed to be more time efficient, but the existing detection networks are not detecting consistently on several testing sets.
 
-General detection models, like Yolo v3, are more accurate but slow. The trade-off for accuracy is speed. Yolo is able to detect up to 80 different objects.
+General detection models, like Yolo v3, are more accurate but still run slow. The trade-off for accuracy is speed. Yolo is currently able to detect up to 80 different objects.
 
-To perform the testing over the 2 approaches, we created at first two branches in the repo. Now we have added support for the yolo v3 model to the master branch. In addition we have add support for other single-model/multiple-object-detection included on the Openvino toolkit. This means that the project supports:
+To test the 2 approaches, we created two branches in the repo. We added support for the yolo v3 model to the master branch. In addition, we have added support for other single-model/multiple-object-detection included in the Openvino toolkit. This means that the project supports:
 
-* Single model - multiple object detection (person-vehicle-bike-detection-crossroad-0078)
+·        Single model - multiple object detection (person-vehicle-bike-detection-crossroad-0078)
 
-* Dual model - dual object detection (vehicle-detection-adas-0002 and person-detection-retail-0013) this could be improve to use more models.
+·        Dual model - dual object detection (vehicle-detection-adas-0002 and person-detection-retail-0013) this could still be improved to use more models.
 
-* *Yolo v3 detection model.*
+·        Yolo v3 detection model.
 
 == Vehicle and Pedestrian detection.
 
