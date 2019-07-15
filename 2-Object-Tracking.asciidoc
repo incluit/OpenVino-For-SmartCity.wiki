@@ -6,42 +6,37 @@ The inputs of this stage are the ROIs from the detection stage.
 
 The outputs of this stage are a new ROI over the tracked objects along with an ID that identifies it.
 
-The basic idea is use the detection models to identify objects on the input feed. We run the inference process on each frame until we have a detection. Then we add that ROI to the tracker system and start tracking it over the following frames. We keep running the inference process once in a while (a variable X ammount of frame) to feedback the tracker with the new information:
+The basic idea is to use the detection models in order to identify objects on the input feed. We run the inference process on each frame until we have a detection. We then add that ROI to the tracker system and start tracking it over the following frames. We keep running the inference process every once in a while (a variable X amount of frame) to feedback the tracker with the new information:
 
-. If there is a new object, add it to the tracking system.
-. If the tracker lost the object, add it again. 
-. If the tracking new ROI has been moved away enough from the original object, reset the tracker for that object.
-. If a detected object is about to exit the scene, remove it.
-. If there is a lost tracking object (when the tracker lost the object), remove it.
+1.     If there is a new object, add it to the tracking system.
+
+2.     If the tracker lost the object, add it again.
+
+3.     If tracking the new ROI has been moved away enough from the original object, reset the tracker for that object.
+
+4.     If a detected object is about to exit the scene, remove it.
+
+5.     If there is a lost object being tracked, remove it.
 
 == Tracking System
 
-Once we have detections, we build a detection vector, containing all the ROIs from the detection fase.
-We compare that vector with a tracker vector, that has the information of all the ROIs from the prior frame.
-At first we had implemented dlib's correlation tracker object to handle each SingleTracker. This consumes additional resources and its not entirely necessary. 
-Dlibs performs a combination of descriptor and clasificator over each each ROI through each frame. Since we have a detection fase running on each frame we replace dlib by doing a comparison between the detected ROIs and the tracked ROIs. We indentify a ROI as 'existing' when 2 ROIs has a % of overlap and their centers are near.
-This reduces times when tracking multiple objects. In addition, as metioned on the project's readme file, we have found that using Intel's TBB libraries result in a increase of speed of 2x factor. 
+ Once we have detections, we build a detection vector, containing all the ROIs from the detection phase. We compare that vector with a tracker vector, that contains all of the information for ROIs from the previous frame. At first we implemented dlib’s correlation tracker object to handle each SingleTracker. This consumes additional resources and is not necessary. Dlibs perform a combination of descriptor and classification over each ROI through each frame. Since we have a detection phase running on each frame we replace dlib by completing a comparison between the detected ROIs and the tracked ROIs. We identify a ROI as 'existing' when 2 ROIs have a % of overlap and their centers are near. This reduces time when tracking multiple objects. In addition, as mentioned on the project’s readme file, we have found that using Intel’s TBB libraries increase the speed of 2x factor.
 
 The Tracker.hpp and Tracker.cpp files implement the tracking system.
 
 === Class : SingleTracker
 
-This class is aim to track a single object. One SingleTracker object is assigned to 'One' object.
+This class is to track a single object. One SingleTracker object is assigned to 'One' object.
 
 === Class : TrackingSystem
 
-TrackingSystem is the highest-ranking manager in this system. It uses TrackerManager class for the
-smooth tracking. And SingleTracker object will be included in TrackerManager::tracker_vec.
-In each of SingleTracker, SingleTracker::startSingleTracking and SingleTracker::doSingleTracking
-functios are taking care of tracking each target.
-TrackingSystem is using these classes properly and hadling all expected exceptions.
-
+TrackingSystem is the highest-ranking manager in this system. It uses TrackerManager class for smooth tracking. And SingleTracker object will be included in TrackerManager::tracker_vec. In each SingleTracker, SingleTracker::startSingleTracking and SingleTracker::doSingleTracking functions are taking care of tracking each target. TrackingSystem is using these classes properly and handling all expected exceptions.
 
 == Problems found
 
 Add this to main README later.
 
-To take advantage of the Intel hardware, we use dlib's object tracking that makes use of https://software.intel.com/en-us/mkl[Intel's MKL] library. After installing it, we could check on cmake's output that it was properly linking it but, at runtime, some problems regarding OpenMP popped-up, killing the program. To avoid using OpenMP, we installed https://software.intel.com/en-us/intel-tbb[Intel's TBB], working properly after that.
+To take advantage of the Intel hardware, we use dlib’s object tracking that makes use of Intel’s MKL library. After installing it, we can check on cmake’s output it was properly linking, but at runtime, some problems regarding OpenMP popped-up, killing the program. To avoid using OpenMP, we installed Intel’s TBB, and it worked properly. 
 
 Also, we have to set the environmental variables for TBB, by running:
 
