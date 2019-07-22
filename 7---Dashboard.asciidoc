@@ -1,28 +1,21 @@
 = Dashboard
 
-As it is mentioned on the main README file, we have implemented a dashboard in order to have a deeper insight on those variables that trigger a nearmiss situation.
+As it is mentioned on the main README file, we have implemented a dashboard in order to have deeper insight on the variables that trigger a near miss situation.
 
 == Technology
 
-Our main goal was to develop a real-time dashboard, that enable a side-by-side view of a collision/near-miss event and the representation of the internal variables of the tracked objects that played a part on those events.
-We chose a Python library called dash(plotly) to develop the dashboard. Dash is a web framework for dashboards. It has support for real-time and it easy to implement on python.
-To feed de dash webapp we the app's data, we integrated a database. This decition was focused on the scalability of the project.
-We added support for MongoDB, which is a noSQL database document oriented. MongoDB y fast and light enough for our application. 
-We integrated MongoDB drivers for C++ and we have written a script to manage this packages on Ubuntu 16.04.
-On the Tracker.cpp file, we log to MongoDB events, tracker's data and collision data on different collections.
-Then we wrote the necessary queries on a file "mongo.py" and the dashboard on a "graph.py". Both files are on the /scripts folder of the project.
-In order to keep clean the project repository we have not add the full python environment used to run the graph.py script, but a "requirements.txt" file is included.
+We developed a real-time dashboard, that enables a side-by-side view of a collision/near-miss event and the representation of the internal variables of the tracked objects that played a part on those events. We chose a Python library called dash(plotly) to develop the dashboard. Dash is a web framework for dashboards. It has real-time support and is easy to implement on python. To feed the dash webapp with the app’s data, we integrated a database. This decision was based on the scalability of the project. We added support for MongoDB, which is a noSQL database document oriented. MongoDB is fast and light enough for our application. We integrated MongoDB drivers for C++ and we have written a script to manage the packages on Ubuntu 16.04. On the Tracker.cpp file, we log the MongoDB events, tracker’s data and collision data on different collections. We wrote the necessary queries on a file "mongo.py" and the dashboard on "graph.py". Both files are on the /scripts folder of the project. In order to keep the project repository clean, we have not added the full python environment used to run the graph.py script, but a "requirements.txt" file is included.
 
 == Instalation
 
-First, it is necesary to install mongodb and mongocxx libraries. Run the following command on the project's top folder:
+First, it is necessary to install mongodb and mongocxx libraries. Run the following command on the project’s top folder:
 
 [source,bash]
 ----
 source ./scripts/mongocxx-install.sh
 ----
 
-In order to manualy run Mongodb:
+In order to manually run Mongodb:
 
 [source,bash]
 ----
@@ -51,7 +44,7 @@ virtualenv -p python3 test-env
 source test-env/bin/activate
 ----
 
-You should see now an "(test-env)" symbol on the terminal. This means that the python scripts runned on that terminal is going to be runned in that viertual environment. Now just update packages and install the requirements.txt file.
+You should see now a "(test-env)" symbol on the terminal. This means that the python scripts ran on that terminal are going to be ran in that virtual environment. Now just update packages and install the requirements.txt file.
 
 [source,bash]
 ----
