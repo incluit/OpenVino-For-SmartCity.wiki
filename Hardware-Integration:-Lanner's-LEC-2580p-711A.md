@@ -10,4 +10,4 @@ Lanner's LEC2580p 711A device.
 
 OpenVINO's toolkit Version: 2019 R2.01
 
-LINK: https://youtu.be/uKNFv8sEAkU
+LINK: https://youtu.be/KhjXKQ5DIiQ
